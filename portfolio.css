@@ -190,3 +190,9 @@ body:has(#ops.market) .hero{display:none}
 .quoteDetails b{color:#ece7f7;text-align:right;overflow-wrap:anywhere}
 .quoteDetails .impactAlert,.quoteDetails small{color:#ffc67b}
 .quoteDetails small:not([hidden]){display:block;line-height:1.5;margin-top:6px}
+.batchLookup{border-top:1px solid #383247;padding-top:14px}
+.batchLookup summary{cursor:pointer;color:#d5c6ff;font-weight:600}
+.batchLookup>div,.batchLookup>div>div:not(:empty){display:grid;gap:10px;margin-top:12px;overflow-wrap:anywhere}
+.batchLookup [role=status]:empty,.batchLookup>div>div:empty{display:none}
+#ops.market .batchLookup button{margin:0;font-size:14px;padding:10px}
+#ops.market .batchLookup a{color:#c9b4ff;font-size:13px}
