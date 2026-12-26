@@ -4,13 +4,13 @@ Veil is a Stellar launchpad with wallet-signed trading and a separate proof-back
 
 ## Reviewer walkthrough
 
-1. Open the deployed site and choose Proof. Click Verify proofs. The browser checks one settlement and two withdrawals. The transaction links open Stellar Expert. Live contract checks and historical proof checks have separate results.
+1. Open the deployed site and choose Proof. Click Verify trade proofs to check the pooled buy, pooled sell and eight redemptions. Then choose Verify proofs in the VCLM section. The browser checks one settlement and two withdrawals. The transaction links open Stellar Expert. Live contract checks and historical proof checks have separate results.
 2. Open Pairs and select Veil Orbit. The VORB/XLM page shows market history and pool reserves. Public swaps require a Testnet wallet.
 3. Open Explore to see the factory listings. Standard sealed launches reveal bids later. The proof-backed auction uses a separate contract.
 
 ## Privacy boundaries
 
-The auction prover knows both bids. Public data includes addresses, deposits, aggregate totals and amounts withdrawn. Only the operator's local preview handles encrypted invitation messages. The public demo has no access to bidder backups or coordinator credentials. The four-order trading contract is in development. Ordinary swaps are public.
+The auction prover knows both bids. Public data includes addresses, deposits, aggregate totals and amounts withdrawn. Only the operator's local preview handles encrypted invitation messages. The public demo has no access to bidder backups or coordinator credentials. Two four-order batches executed on Stellar Testnet with disposable accounts. The public interface verifies these receipts. The coordinator saw the orders and the public refunds can reveal individual sizes. The wallet trading form still executes ordinary public swaps. Ordinary swaps are public.
 
 ## Deployment
 
