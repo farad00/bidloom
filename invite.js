@@ -1,0 +1,1 @@
+function e(){location.hash=`proof`}export{e as invitePage};
