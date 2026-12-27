@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Veil.fun • Stellar launchpad</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Veil.fun | Stellar Testnet proof explorer</title><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://soroban-testnet.stellar.org; base-uri 'none'; form-action 'none'; object-src 'none'">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#0c0b11;color:#faf9ff;font:14px Arial,sans-serif;--v:#b196ff;--l:#2b2937}header,nav,.row,.tabs,footer{display:flex;align-items:center;gap:12px}header,main,footer{width:min(1180px,92%);margin:auto}header{min-height:82px}b.logo{font-size:26px;letter-spacing:-1.6px;margin-right:24px}i{color:var(--v);font-style:normal}.push{margin-left:auto}button,input,select,textarea{border:1px solid var(--l);border-radius:10px;background:#191821;padding:12px 16px;color:inherit;font:600 14px Arial;cursor:pointer}button:hover,select:hover{border-color:#b196ff}nav button,.tabs button{border:0;background:none;color:#aaa7ba;padding:10px}nav .on,nav button:hover{color:white}nav .on{box-shadow:inset 0 -2px var(--v);border-radius:0}.primary,.tabs .on{background:#bea6ff;color:#151020;border-color:transparent}.primary:hover{background:#d1beff}small,p,footer{color:#a9a5b9;line-height:1.6}small,code,time{font:12px Consolas,monospace}.hero{position:relative;isolation:isolate;border:1px solid #443659;border-radius:20px;overflow:hidden;padding:36px 4%;background:#171128}.hero canvas{position:absolute;width:100%;height:100%;inset:0;z-index:-2;image-rendering:pixelated}.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#151123 5%,#151123ec 29%,transparent 70%);z-index:-1}h1{font-size:clamp(39px,4.3vw,62px);line-height:.99;letter-spacing:-.055em;margin:19px 0 26px}.hero small{color:#d6c9ff;letter-spacing:2px;font-weight:bold}.hero button{padding:14px 20px}.hero button+button{background:#211a35aa;border-color:#514660}h2{font-size:26px;letter-spacing:-1px;margin:0}.bar{margin:32px 0 20px;flex-wrap:wrap}.tabs{gap:2px}.tabs button{font-size:13px;padding:8px 13px}.tabs .on{background:#302444;color:#c8adff}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,335px),1fr));gap:16px}article,dialog,.box{background:#16151e;border:1px solid var(--l);border-radius:16px;padding:20px}article{cursor:pointer;transition:.2s}article:hover{border-color:#8470ae;transform:translateY(-2px)}.icon{width:60px;height:60px;border-radius:13px;object-fit:cover;image-rendering:pixelated}strong{font-size:18px;letter-spacing:-.5px;overflow-wrap:anywhere}.tag{font:600 12px Arial;padding:6px 9px;border-radius:20px;background:#302447;color:#c3a4ff;white-space:nowrap}.Trading{color:#66eab6;background:#16332f}.Reveal{background:#3d2d1d;color:#ffc87b}.stats{margin:21px 0 16px;justify-content:space-between}.stats b{display:block;margin-top:6px}article .bottom,footer{border-top:1px solid var(--l);padding-top:15px}article button{padding:8px 13px;color:#c7b2ff;background:#262033;border:0}footer{margin:32px auto}input,textarea,select{background:#111019;font-weight:400;min-width:0}input,textarea{cursor:text}#query{width:190px}dialog{color:white;width:min(440px,94%);padding:26px}dialog::backdrop{background:#040308bb;backdrop-filter:blur(6px)}dialog input,dialog select,textarea,dialog button.primary{width:100%;margin:8px 0}label{display:block;margin:12px 0;color:#ccc7db}dialog h2{margin-bottom:18px}dialog button{margin:4px 0}#close{float:right;padding:5px 10px}code{word-break:break-all;color:#c6b0ff}#err{color:#ffab99}svg{vertical-align:middle}.box{margin:12px 0}a{color:#bea6ff}
 @media(max-width:860px){header{flex-wrap:wrap;padding:15px 0;gap:6px}nav{order:4;width:100%;justify-content:space-between;gap:0}nav button{font-size:13px;padding:9px 5px}header small{display:none}.hero{padding:26px 5%}.hero:before{background:linear-gradient(90deg,#151123e6,transparent)}.hero button{padding:12px}.bar .tabs{order:4;width:100%}.bar h2{width:100%}#query{margin:0;flex:1}.hero small{font-size:10px}b.logo{margin:0}header button{padding:10px}.hero canvas{width:140%;left:-35%}}
@@ -28,66 +28,12 @@ dialog{max-height:90dvh;overflow:auto}dialog input[type=file]{max-width:100%}dia
 details{margin-top:24px}#contractID{width:min(100%,540px)}footer{flex-wrap:wrap}
 @media(max-width:600px){header{gap:8px}#network{display:none}#wallet{font-size:12px}.hero canvas{left:-22%}.bar h2{width:auto;margin-right:auto}#chain .bar{gap:4px}#chain .bar button{font-size:12px;padding:10px}footer{font-size:12px}#ops:not(.listings):not(:empty){padding:14px}}
 </style><link rel="stylesheet" href="./portfolio.css"><link rel="stylesheet" href="./wallet.css"><link rel="stylesheet" href="./analytics.css">
-<header><b class=logo><svg width=32 height=30 viewBox="0 0 32 30"><path fill="#b79aff" d="M0 3h9l8 15 8-15h7L17 29zM13 3h8l-4 8z"/></svg> veil<i>.fun</i></b><nav id=mainNav aria-label="Main"><button id=discover>Explore</button><button id=pairs>Pairs</button><button id=analytics>Analytics</button><button id=proof>Proof</button><button id=myBids>My bids</button><button id=portfolio>Portfolio</button></nav><span id=network>Stellar Testnet</span><button hidden id=faucet>Get test XLM</button><button id=wallet aria-haspopup="dialog" aria-controls="walletDialog">Connect wallet</button></header>
-<main>
-<section class=hero><canvas id=art width=530 height=134></canvas>
-<small>STELLAR TESTNET</small><h1>Seal your bid.<br><i>Reveal it later.</i></h1>
-<div class=row><button class=primary id=newSale>+ Create launch</button><button id=guide>How it works</button></div>
-</section>
-<section id=chain>
-<div class="row bar"><h2 id=sectionTitle>Launches</h2><button class=push id=reload>Refresh</button></div>
-<div id=tools hidden>
- <div class=boardTools>
-  <div id=phases role=group aria-label="Filter launches"></div>
-  <input id=query type=search aria-label="Search launches" placeholder="Search name, ticker or address">
-  <select id=sort aria-label="Sort launches"><option value=new>Newest</option><option value=bids>Most bids</option><option value=liquidity>Pool XLM</option><option value=valuation>Fully diluted value</option></select>
- </div>
-</div>
-<p id=status role=status>Connecting to Stellar Testnet…</p><div id=ops></div>
-<details><summary>Open a sale by contract ID</summary>
-<p>Only open contracts you trust. Manual entries are not verified against the factory.</p>
-<input id=contractID placeholder="Sale contract ID" aria-label="Sale contract ID"><button id=connectChain>Connect and open</button></details>
-</section></main>
-<footer>Test XLM only · No real funds<a id=explorer class=push target=_blank rel="noopener noreferrer">Factory on Stellar Expert ↗</a></footer>
-<dialog id="walletDialog" aria-labelledby="walletTitle" aria-describedby="walletStatus">
- <div class="walletBody">
-  <div class="walletTop"><small>STELLAR TESTNET</small><button id="walletClose" aria-label="Close wallet chooser" autofocus>&times;</button></div>
-  <h2 id="walletTitle">Choose wallet</h2>
-  <div class="walletHeading"><strong>In this browser</strong><button id="scanWallets">Refresh list</button></div>
-  <button disabled class="walletChoice" id="pickVarial">
-    <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="5" width="20" height="15" rx="3"/><path d="M21 10h-5a2.5 2.5 0 0 0 0 5h5M4 5l12-3 1 3"/></svg>
-    Varial<small id="varialState"></small>
-  </button>
-  <a id="localhostFix" hidden>Open Veil on localhost &nearr;</a>
-  <p id="walletStatus" role="status" aria-live="polite"></p>
-  <hr>
-  <h3>Need Varial?</h3>
-  <p>Install the extension and select Stellar Testnet. You can also copy this page to a browser where Varial is installed.</p>
-  <div class="walletTools"><a href="https://varialwallet.com/" target="_blank" rel="noopener noreferrer">Get Varial &nearr;</a><button id="copyPage">Copy page link</button></div>
-  <p class="walletSafety">Never enter your recovery phrase on Veil.</p>
- </div>
-</dialog>
-<dialog id=rules><form method=dialog><button id=close aria-label="Close">×</button></form><h2>How it works</h2>
-<p>Connect Varial on Stellar Testnet. A sealed bid locks 100 test XLM. Choose 1–100 lots, then save your private backup.</p>
-<p>Reveal before the deadline. Your address and deposit are public. Your lot count becomes public at reveal. Above 100 lots, allocations scale proportionally.</p>
-<p>Funding permanently adds 100 test XLM to the pool. The funder receives no shares. Claim tokens and any refund after funding, or claim a full refund after cancellation.</p>
-<p>Instant launches open trading immediately. Swaps charge a 0.25% pool fee.</p></dialog>
-<script>
-let seed=34,rand=()=> (seed=seed*16807%2147483647)/2147483647
-function scene(){
-let c=art.getContext('2d'),rect=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(x|0,y|0,w,h)},g=c.createLinearGradient(0,0,0,126)
-;['#17112e','#392072','#8850ce','#f189ba','#ffa568'].forEach((v,j)=>g.addColorStop(j/4,v));rect(0,0,530,134,g)
-for(let j=0;j<285;j++){let x=rand()*530,y=rand()*92;rect(x,y,1,1,'#fffaffaa');if(j%19==0){rect(x-2,y,5,1,'white');rect(x,y-2,1,5,'white')}}
-for(let j=-39;j<40;j++){let w=Math.sqrt(1521-j*j)|0;if(j<9||j%6>1)rect(394-w,64+j,w*2,1,'hsl('+(46-j*.62)+' 100% '+(77-j*.34)+'%)')}
-for(let j=0;j<120;j++)rect(200+rand()*330,64+rand()*40,rand()*34,1,'#ffc2d22e')
-for(let a of [[292,30],[492,17],[338,12]])for(let j=0;j<24;j++)rect(a[0]-j,a[1]+j*.55,2,1,'rgba(255,235,255,'+(1-j/24)+')')
-;['#733d96','#442570','#29194c','#120e24'].forEach((k,l)=>{let z=0;for(let x=0;x<530;x++){z=z*.92+rand()*3-1.5;let y=83+l*12+z+Math.sin(x/19+l)*10+Math.cos(x/9-l)*4+Math.max(0,24-Math.abs(x-394)/2);rect(x,y,1,134,k);if(l>1&&rand()<.15)for(let t=0;t<6;t++)rect(x-t/2,y-12+t*2,t+1,4,k)}})
-for(let x=350;x<443;x++){let y=112+Math.abs(x-395)*.33+rand()*2;rect(x,y,1,30,'#110c21')}
-let cat=['100000001','110000011','111111111','111111111','111111111','011111110','001111100','011111110','011111110','011111110','111111111'];cat.forEach((s,y)=>[...s].forEach((b,x)=>{if(+b)rect(386+x*2,91+y*2,2,2,'#100c20')}));for(let j=0;j<18;j++)rect(401+j,109+Math.sin(j/3)*3,3,3,'#100c20')
-}
-scene()
-</script>
-<script type=module src="./app.js"></script></html>
 
-
-
+<header><b class=logo><svg width=32 height=30 viewBox="0 0 32 30"><path fill="#b79aff" d="M0 3h9l8 15 8-15h7L17 29zM13 3h8l-4 8z"/></svg> veil<i>.fun</i></b><nav id=mainNav aria-label="Main"><button id=proof>Proof</button><button id=pairs>Pairs</button><button id=analytics>Analytics</button></nav><span id=network>Stellar Testnet</span></header>
+<main><section class=hero><canvas id=art width=530 height=134></canvas>
+<small>STELLAR TESTNET · READ ONLY</small><h1>Verify a launch.<br><i>Trace a trade.</i></h1>
+<p>Explore public test transactions and verify proofs in your browser. No wallet, downloads or file access required.</p></section>
+<section id=chain><div class="row bar"><h2 id=sectionTitle>Privacy proofs</h2><button class=push id=reload>Refresh</button></div>
+<p id=status role=status></p><div id=ops></div></section></main>
+<footer id=footer>Veil.fun · Independent Testnet demo · No real funds</footer>
+<script type=module src="./app.js?v=RjNyVUl0VbBh" integrity="sha384-RjNyVUl0VbBhigpKhy+/H92C2hX139+T4wA7HZEnk8AFjJs+ebRThwjCCjU0MuQo"></script></html>

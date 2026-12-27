@@ -1,1 +1,2 @@
-function e(){location.hash=`proof`}export{e as invitePage};
+// Retired module. The read-only explorer uses a single bundle.
+export {};
