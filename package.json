@@ -1,0 +1,27 @@
+{
+  "name": "veil-stellar",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite web --host localhost --port 4193",
+    "build": "vite build web",
+    "build:swap": "node build-swap.mjs",
+    "build:review": "node build-review.mjs && node --test tests/review.mjs",
+    "preview:review": "npm run build:review && vite preview --outDir submission/review --host localhost --port 4197 --strictPort --open /#proof",
+    "test": "node --test tests/math.mjs tests/network.mjs tests/wallet.mjs",
+    "test:sdk": "node --test tests/sdk.mjs",
+    "check:live": "node check-testnet.mjs",
+    "index:swaps": "node index-swaps.mjs",
+    "test:review": "npm run build:review && node --test tests/proof.mjs tests/pooled-trades.mjs tests/withdraw.mjs"
+  },
+  "dependencies": {
+    "@noble/curves": "1.9.7",
+    "@stellar/freighter-api": "^6.0.1",
+    "@stellar/stellar-sdk": "^14.6.1",
+    "buffer": "^6.0.3",
+    "lightweight-charts": "^5.4.0"
+  },
+  "devDependencies": {
+    "vite": "^8.0.13"
+  }
+}

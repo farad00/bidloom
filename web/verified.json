@@ -1,0 +1,42 @@
+{
+  "id": "CAURCPPZJHCCKKGLPLQEH35TNLNN3C5QIDWIC4DBJNOWMDVPIPXJN5R5",
+  "asset": "CAP73PP3EZBHONZMFKOY7I3IUUF5XXU6IQUIJ4GS7QREDQJ5V4XV4QFD",
+  "trades": [
+    {
+      "hash": "7a31efae0db978fd6fe0ccdc5e9cf53080e1089a6e952099289da537c9da401b",
+      "trader": "GCAMKSFJ6ZKGWEC5C6SSKDWND56URY3F7YZOTZULQB6EMU3EAYDFYCUO",
+      "buy": true,
+      "xlm": "10000000",
+      "tokens": "44664734636002",
+      "x": "2010000000",
+      "y": "8955335265363998",
+      "time": 1797550920,
+      "ledger": 6305453,
+      "price": "2244472"
+    },
+    {
+      "hash": "107d15dedfda413b9023e08b56f78e4e281a8a55a2a0750527208fec57e8bdad",
+      "trader": "GCAMKSFJ6ZKGWEC5C6SSKDWND56URY3F7YZOTZULQB6EMU3EAYDFYCUO",
+      "buy": false,
+      "xlm": "2236369",
+      "tokens": "10000000000000",
+      "x": "2007763631",
+      "y": "8965335265363998",
+      "time": 1797550960,
+      "ledger": 6305461,
+      "price": "2239474"
+    },
+    {
+      "hash": "5df462386dd5040662ed04d3331efc4bde4dd18ea5d5a7b64c4317ab23cc55cd",
+      "trader": "GAAOOVTYLI4NMRICB2NKFQXZ34FETVPZEANT2SFKMYQVMRMZCT3ZMX72",
+      "buy": true,
+      "xlm": "10000000",
+      "tokens": "44321508196373",
+      "x": "2017763631",
+      "y": "8921013757167625",
+      "time": 1797551620,
+      "ledger": 6305593,
+      "price": "2261809"
+    }
+  ]
+}

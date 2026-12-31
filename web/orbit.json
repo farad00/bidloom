@@ -1,0 +1,59 @@
+{
+  "sale": "CAURCPPZJHCCKKGLPLQEH35TNLNN3C5QIDWIC4DBJNOWMDVPIPXJN5R5",
+  "receipts": [
+    {
+      "label": "launch",
+      "hash": "a69045d948167ddb754cde56f1586ece24715d0dcf4326373d2ef81b5f0c6e10",
+      "ledger": 6305369
+    },
+    {
+      "label": "seal 0",
+      "hash": "4e9f5d6855eee5caabb0b797eef13134dc400a308dca2b41d2ecf2644389d4b6",
+      "ledger": 6305377
+    },
+    {
+      "label": "seal 1",
+      "hash": "8137986f95d1a134942a82d478a8b21ec2deaca2d16b4cf27e39c06138890148",
+      "ledger": 6305377
+    },
+    {
+      "label": "reveal 0",
+      "hash": "9753233bbb1009dc0daa13d599892d0f64f8f4979ea7b06b8ed38bdf45718d5e",
+      "ledger": 6305409
+    },
+    {
+      "label": "reveal 1",
+      "hash": "883c305222d07b5aee608e44b12fe3abfe4783b7ba1f1722ed69fb2373858380",
+      "ledger": 6305410
+    },
+    {
+      "label": "fund",
+      "hash": "d48b2fabe6dc328c356e6e8607b4f8382c910f7491f97f4f9676bbe834b9883b",
+      "ledger": 6305445
+    },
+    {
+      "label": "claim 1",
+      "hash": "158d7d8eb88fbc7c7c8aea28da36ad0fb8be45110740573cf81165f8636228f3",
+      "ledger": 6305449
+    },
+    {
+      "label": "claim 0",
+      "hash": "e0e0fa8bdcdbe269a560f2c2070436cd428a3bce9d83a1f14e6f482e5c42711b",
+      "ledger": 6305449
+    },
+    {
+      "label": "buy",
+      "hash": "7a31efae0db978fd6fe0ccdc5e9cf53080e1089a6e952099289da537c9da401b",
+      "ledger": 6305453,
+      "input": "1.0000000 XLM",
+      "output": "4466473.4636002 VORB"
+    },
+    {
+      "label": "sell",
+      "hash": "107d15dedfda413b9023e08b56f78e4e281a8a55a2a0750527208fec57e8bdad",
+      "ledger": 6305461,
+      "input": "1000000.0000000 VORB",
+      "output": "0.2236369 XLM"
+    }
+  ]
+}
