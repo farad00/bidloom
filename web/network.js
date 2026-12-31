@@ -162,14 +162,33 @@ async function digest(n,salt){
  return commitment(addr(contract.contractId()).toXDR(),addr(who).toXDR(),n,salt)
 }
 function backupForm(id,local,reveal){
- const restore=field('Optional backup file','');restore.type='file';restore.accept='.json'
- const unlock=passwordField('Backup password (encrypted bids only)')
+ let useSaved=!!local
+ const toggle=local?child(actions,'button','Restore bid from device','backupSwitch'):null
+ const label=actions.children.length
+ const restore=field('Restore bid from device','');restore.type='file';restore.accept='.json,application/json'
+ const caption=actions.children[label]
+ const unlock=passwordField('Bid backup password (encrypted files only)')
+ unlock.autocomplete='off'
+ const hint=child(actions,'p',null,'backupHint')
+ hint.setAttribute('role','status')
+ function display(){
+  restore.hidden=caption.hidden=useSaved
+  if(toggle)toggle.textContent=useSaved?'Restore bid from device':'Use saved browser copy'
+  hint.textContent=(useSaved?'Using the bid saved in this browser. ':'Choose your Bidloom bid JSON file. ')+'Checked on this device. Never enter a wallet recovery phrase or private key.'
+  unlock.value=''
+  restore.value=''
+ }
+ display()
+ if(toggle)toggle.onclick=()=>{useSaved=!useSaved;display();if(!useSaved)restore.focus()}
+
  button(reveal?'Reveal my bid':'Check backup',async()=>{
- if(restore.files[0]?.size>4096)throw Error('Invalid reveal backup.')
- const backup=restore.files.length?await restore.files[0].text():local
- if(!backup)throw Error('Select your reveal backup.')
- const v=await openBid(backup,unlock.value,id,who),salt=Buffer.from(v.salt,'hex')
+ const file=useSaved?null:restore.files[0]
+ if(file?.size>4096)throw Error('Invalid reveal backup.')
+ const backup=useSaved?local:await file?.text()
+ if(!backup)throw Error('Choose your Bidloom bid backup.')
+ const secret=unlock.value
  unlock.value=''
+ const v=await openBid(backup,secret,id,who),salt=Buffer.from(v.salt,'hex')
  if(v.id!==id||v.who!==who||!Buffer.from(await digest(v.n,salt)).equals(Buffer.from(bid.hash)))throw Error('Backup does not match this bid.')
  if(!reveal){note('Backup matches your sealed bid. No transaction was sent.');return}
  await send('reveal',addr(who),val(v.n,'u32'),bytes(salt))
@@ -199,7 +218,7 @@ async function refresh(){
  const locked=!!previous?.format
  if(local&&sale.state===0&&now<sale.end&&!bid?.lots){
  line(locked?'Encrypted backup. Keep the password until you reveal.':'Unencrypted backup. Keep the file private.')
- button('Download private reveal backup',()=>{
+ button('Save a copy of my bid',()=>{
  const link=document.createElement('a')
  link.href=URL.createObjectURL(new Blob([local],{type:'application/json'}))
  link.download='veil-'+id.slice(-8)+'-'+who.slice(-6)+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
@@ -210,7 +229,6 @@ async function refresh(){
  if(bid){
   line('Your bid is sealed.')
   line('Reveal between '+new Date(Number(sale.close)*1000).toLocaleString()+' and '+new Date(Number(sale.end)*1000).toLocaleString()+'.')
-  if(!local)line('No backup on this device. Bring your original reveal file.')
   backupForm(id,local,false)
  }
  else{
@@ -220,7 +238,7 @@ async function refresh(){
  lots.type='number';lots.min='1';lots.max='100'
  const password=(!local||locked)?passwordField(locked?'Existing backup password':'Backup password (optional, 12+ characters)',!local):null
  const repeat=!local?passwordField('Confirm backup password',true):null
- line(locked?'Enter your original password to reuse your saved bid.':local?'Your saved bid will be reused.':'A password encrypts both copies. Leave blank for plaintext. Never use a wallet recovery phrase. Lost passwords cannot be reset.')
+ line(locked?'Enter your original password to reuse your saved bid.':local?'Your saved bid will be reused.':'Use a unique bid password to encrypt both copies. Leave blank for plaintext. Never enter a wallet recovery phrase or private key.')
  button('Seal bid',async()=>{
  const pass=password?.value||''
  if(repeat&&pass!==repeat.value)throw Error('Backup passwords do not match.')

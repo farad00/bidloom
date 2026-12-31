@@ -1,3 +1,4 @@
+import {rememberBid,savedBid,backupSource,saveAndCheck,readBackup} from './bid-device.mjs'
 import {Contract,Keypair,Networks,TransactionBuilder,nativeToScVal} from '@stellar/stellar-sdk'
 import {Buffer} from 'buffer'
 import {readPrivateRound,registrationContext,prepareRegistration,registrationOperation} from './registration.mjs'
@@ -178,7 +179,10 @@ export async function invitePage({root,child,server,wallet,owner,note,run,refres
   return el
  }
  const lots=bid?null:input('Lots (1 to 100)','number')
- const backup=bid?input('Your encrypted bid backup','file'):null
+ const cached=bid?savedBid(context,bid):null
+ if(cached)child(fields,'p','Using the encrypted bid saved in this tab.')
+ const backup=bid?backupSource(fields,child,input('Restore bid from device','file'),cached):null
+ child(fields,'p','Use only your Bidloom bid password. Never enter a wallet recovery phrase or private key.','backupHint')
  const password=input('Backup password','password')
  if(lots){
   lots.min='1'
@@ -195,9 +199,9 @@ export async function invitePage({root,child,server,wallet,owner,note,run,refres
   password.value=''
   const api=await loadCalculator()
   if(bid){
-   const file=backup.files[0]
-   if(!file||file.size>16384)throw Error('Choose a single encrypted bid backup.')
-   const sealed=await sealSubmission(api,context,bid,prover,await file.text(),secret)
+   const text=await readBackup(backup())
+   const sealed=await sealSubmission(api,context,bid,prover,text,secret)
+   rememberBid({...context,bid},text)
    if(inbox){
     const res=await fetch(delivery,{...options,method:'POST',headers:{...options.headers,'Content-Type':'application/json'},body:JSON.stringify(sealed)}).catch(()=>null)
     if(res?.status===201||res?.status===409)return refresh()
@@ -214,19 +218,48 @@ export async function invitePage({root,child,server,wallet,owner,note,run,refres
   fields.replaceChildren()
   child(fields,'strong',n+' lots · 100 test XLM refundable bond')
   const save=child(fields,'button','Save encrypted backup')
-  save.onclick=()=>download('private-backup-'+suffix,prepared.backup)
-  const file=input('Select your saved backup to confirm it','file')
-  const confirm=input('Repeat the backup password','password')
+  const filename='private-backup-'+suffix
+  const hint=child(fields,'p','Save the encrypted file for withdrawal. Bidloom checks it on this device.','backupHint')
+  hint.setAttribute('role','status')
+  const file=input('Confirm saved Bidloom file (.json)','file')
+  const native=typeof window.showSaveFilePicker==='function'
+  file.parentElement.hidden=native
+  let checked=null
+  function manual(){
+   checked=null
+   file.parentElement.hidden=false
+   file.value=''
+   download(filename,prepared.backup)
+   hint.textContent='Choose the file you just downloaded to check it locally.'
+  }
+  save.onclick=async()=>{
+   if(!native)return manual()
+   try{
+    save.disabled=true
+    const saved=await saveAndCheck(window.showSaveFilePicker.bind(window),filename,prepared.backup)
+    checked=saved
+    file.value=''
+    file.parentElement.hidden=true
+    hint.textContent='Saved and checked on this device. Keep the file for withdrawal.'
+    save.textContent='Save another copy'
+   }catch(error){
+    hint.textContent=error.name==='AbortError'?'Save cancelled. Try again when ready.':'Could not check the saved file. Use the download option below.'
+   }finally{save.disabled=false}
+  }
+  if(native)child(fields,'button','Download and check manually','backupSwitch').onclick=manual
+  child(fields,'p','Never enter a wallet recovery phrase or private key.','backupHint')
+  const confirm=input('Confirm bid backup password','password')
   confirm.autocomplete='off'
   if(!deployment.mailbox)child(fields,'p','Keep the backup private. After registration, export the encrypted submission and deliver it to the prover before settlement.')
   if(deployment.mailbox)child(fields,'p','After confirmation the encrypted bid goes to the local coordinator. Keep the backup for withdrawal.')
   child(fields,'button',deployment.mailbox?'Sign and deliver encrypted bid':'Sign bid in Varial').onclick=()=>run(async()=>{
-   const saved=file.files[0],again=confirm.value
+   const again=confirm.value
    confirm.value=''
-   if(!saved||saved.size>16384)throw Error('Choose the backup you just saved.')
-   const text=await saved.text()
+   if(!checked&&!file.files[0])throw Error('Save and check your encrypted backup first.')
+   const text=checked??await readBackup(file.files[0])
    const encrypted=await sealSubmission(api,current,prepared.publicRecord.bid,prover,text,again)
    const op=await registrationOperation(server,deployment,owner,prepared,text)
+   rememberBid(prepared.publicRecord,text)
    await send(op,deployment.mailbox?async()=>{
     await fetch(delivery,{...options,method:'POST',headers:{...options.headers,'Content-Type':'application/json'},body:JSON.stringify(encrypted)}).catch(()=>null)
    }:undefined)

@@ -1,3 +1,4 @@
+import {backupSource,savedBid,forgetBid} from './bid-device.mjs'
 import {invitation} from './invitation.mjs'
 import claims from '../privacy/fixtures/testnet-claims.json' with {type:'json'}
 import {allocationSnapshot} from './claims.mjs'
@@ -42,7 +43,7 @@ export async function privatePage(root,child,server,owner,note){
  child(panel,'h3','Recover allocation')
  const index=claims.bidders.indexOf(owner)
  if(owner&&index<0)child(panel,'p','Your connected account did not bid in this round.')
- child(panel,'p','Only the two original bidders can recover a balance. Use your encrypted Veil backup and its password. Never enter a wallet recovery phrase.')
+ child(panel,'p','Only the two original bidders can recover a balance. Use your encrypted Bidloom bid backup and its password.')
  const open=child(panel,'button','Open recovery')
  open.onclick=async()=>{
   if(open.dataset.loading)return
@@ -74,8 +75,12 @@ export function recoveryForm(panel,child,state,index,api,recover,deployment=clai
  deployment.bidders.forEach((id,i)=>{child(slot,'option','Bidder '+(i+1)+' · '+short(id)).value=String(i)})
  slot.value=String(Math.max(0,index))
  if(actions)slot.parentElement.hidden=true
- if(actions?.reply)child(form,'p','Encrypted reply received. Select your original bid backup or saved allocation.')
- const file=field('Encrypted backup','file')
+ const cached=actions?savedBid({sale:deployment.sale,account:deployment.bidders[index],slot:index},state.round.bids[index]):null
+ if(cached)child(form,'p','Using the encrypted bid saved in this tab.')
+ if(actions?.reply)child(form,'p','Encrypted allocation received.')
+ child(form,'p','Bid files are checked locally. Never enter a wallet recovery phrase or private key.','backupHint')
+ const file=field('Restore bid from device','file')
+ const source=backupSource(form,child,file,cached)
  const envelope=field('Separate allocation message (optional)','file')
  const password=field('Backup password','password')
  password.autocomplete='off'
@@ -96,6 +101,12 @@ export function recoveryForm(panel,child,state,index,api,recover,deployment=clai
   status.textContent='Files stay on this device.'
  }
  clear.onclick=reset
+ if(cached)child(controls,'button','Forget saved bid').onclick=()=>{
+  forgetBid()
+  dispose()
+  form.remove()
+  recoveryForm(panel,child,state,index,api,recover,deployment,actions)
+ }
  slot.onchange=reset
  form.addEventListener('input',e=>{if(!result.contains(e.target)&&result.childElementCount)reset()})
  const cleanup=new AbortController()
@@ -105,7 +116,7 @@ export function recoveryForm(panel,child,state,index,api,recover,deployment=clai
  const observer=new MutationObserver(()=>{if(!form.isConnected){dispose();observer.disconnect()}})
  observer.observe(document.getElementById('ops'),{childList:true})
  submit.onclick=async()=>{
-  const i=Number(slot.value),backup=file.files[0],message=envelope.files[0]
+  const i=Number(slot.value),backup=source(),message=envelope.files[0]
   if(!backup||backup.size>16384||message?.size>4096||!password.value){
    status.textContent='Choose a single encrypted backup (up to 16 KB) and enter its password.'
    return

@@ -298,3 +298,35 @@ test('trade shortcuts highlight only the current amount on either side',async()=
  assert.deepEqual(active(),[])
  assert.equal(m.state.submitted,0)
 })
+test('saved sealed bid can be checked without a file and manual recovery remains available',async()=>{
+ const m=mock(),now=Math.floor(Date.now()/1000)
+ m.state.pool={asset:'asset',xlm:'native',state:0,bids:0,lots:0n,close:BigInt(now+300),end:BigInt(now+600)}
+ await m.connect()
+ const form=()=>m.ids.ops.children
+ const pass='test-use-only-123'
+ for(const field of form().filter(x=>x.type==='password'))field.value=pass
+ await m.seal()
+ m.state.bid={hash:m.calls[0].args[1],lots:0}
+ await m.connect()
+ const file=form().find(x=>x.type==='file')
+ assert.equal(file.hidden,true)
+ const unlock=form().find(x=>x.type==='password')
+ const check=form().find(x=>x.textContent==='Check backup')
+ unlock.value='incorrect-password'
+ await check.onclick()
+ assert.match(m.ids.status.textContent,/Incorrect backup/)
+ assert.equal(unlock.value,'')
+ unlock.value=pass
+ await check.onclick()
+ assert.match(m.ids.status.textContent,/Backup matches/)
+ file.focus=()=>{}
+ file.files=[]
+ const toggle=form().find(x=>x.textContent==='Restore bid from device'&&x.onclick)
+ toggle.onclick()
+ assert.equal(file.hidden,false)
+ await check.onclick()
+ assert.match(m.ids.status.textContent,/Choose your Bidloom/)
+ toggle.onclick()
+ assert.equal(file.hidden,true)
+ assert.equal(m.state.submitted,1)
+})

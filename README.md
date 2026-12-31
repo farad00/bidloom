@@ -55,7 +55,9 @@ The local coordinator runs on Windows with PowerShell at `http://localhost:4193`
 
 - [Live demo](http://localhost:4193/#round/demo) runs a new pooled buy without a wallet. Wait for all four payouts and inspect the transaction links.
 - [Private trade](http://localhost:4193/#round/pool) uses a funded Varial Testnet wallet in desktop Chrome. Prepare the round, register before the timer expires and claim after settlement. Three automated buyers join you. The deposit is 0.2 XLM. Unspent XLM is returned at claim.
-- [Private bid](http://localhost:4193/#round/bid) requires a 100 XLM refundable bond plus fees and reserves. Prepare the auction, choose lots, save and reselect the encrypted backup, sign and confirm delivery. Keep both the file and password for withdrawal. One automated bidder joins you.
+- [Private bid](http://localhost:4193/#round/bid) requires a 100 XLM refundable bond plus fees and reserves. Choose lots, save the encrypted bid backup, confirm your bid password and sign in Varial. One automated bidder joins you.
+
+Bidloom checks the saved file locally. If prompted, select the file you just downloaded. Keep the file and its password for withdrawal. The current tab can reuse the encrypted copy until you reload or close it. After that, choose **Restore bid from device**. Never enter a wallet recovery phrase or private key.
 
 ## Stellar Testnet contracts
 

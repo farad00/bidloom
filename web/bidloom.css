@@ -617,3 +617,8 @@ body:has(#discover) main .hero{background:linear-gradient(105deg,#191225 34%,#33
 #ops.board .boardCard .bookmark[aria-pressed=true]{color:#ffb28b}
 #chain #phases button[aria-pressed=true]{background:#423054;color:#efd3ff}
 #ops.board .launchRow small,#ops.board .launchRow .meta,#ops.board .valuation small,#chain:has(.board) #status{color:#c6bdd7}
+
+#ops .privateFields label[hidden],#ops input[hidden],#ops label[hidden]{display:none!important}
+#ops .backupHint{font:13px/1.55 Inter,Arial,sans-serif;color:#d6ccdf;margin:10px 0}
+#ops button.backupSwitch,#ops .privatePanel button.backupSwitch{background:transparent;color:#edceff;border:1px solid #584769;border-radius:8px;font-size:13px;padding:9px 12px}
+#ops button.backupSwitch:hover{background:#342841}
