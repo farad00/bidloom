@@ -91,12 +91,14 @@ export function recoveryForm(panel,child,state,index,api,recover,deployment=clai
  const status=child(form,'span','Files stay on this device.')
  status.setAttribute('role','status')
  const result=child(form,'div',null,'privateResult')
- let generation=0,timer
+ let generation=0,timer,expiresAt=0
  function reset(){
   generation++
   clearTimeout(timer)
+  expiresAt=0
   password.value=file.value=envelope.value=''
   result.replaceChildren()
+  result.style.display=''
   submit.hidden=false
   status.textContent='Files stay on this device.'
  }
@@ -111,7 +113,18 @@ export function recoveryForm(panel,child,state,index,api,recover,deployment=clai
  form.addEventListener('input',e=>{if(!result.contains(e.target)&&result.childElementCount)reset()})
  const cleanup=new AbortController()
  const dispose=()=>{reset();cleanup.abort()}
- document.addEventListener('visibilitychange',()=>{if(document.hidden)reset()},{signal:cleanup.signal})
+ function expire(){
+  reset()
+  status.textContent='Allocation cleared after 60 seconds. Check again to continue.'
+ }
+ function syncVisibility(){
+  if(document.hidden)password.value=''
+  if(!expiresAt)return
+  // Background tabs can defer timers. Check the deadline before showing anything.
+  if(Date.now()>=expiresAt)return expire()
+  result.style.display=document.hidden?'none':''
+ }
+ document.addEventListener('visibilitychange',syncVisibility,{signal:cleanup.signal})
  window.addEventListener('pagehide',dispose,{signal:cleanup.signal})
  const observer=new MutationObserver(()=>{if(!form.isConnected){dispose();observer.disconnect()}})
  observer.observe(document.getElementById('ops'),{childList:true})
@@ -138,7 +151,7 @@ export function recoveryForm(panel,child,state,index,api,recover,deployment=clai
    }
    const {balance,updated}=recovered
    if(attempt!==generation||!form.isConnected)return
-   status.textContent='Verified against the loaded ledger. Clears in 60 seconds.'
+   status.textContent='Verified against the loaded ledger. Hidden while away. Clears after 60 seconds.'
    for(const [label,n] of [['Allocated',balance.tokens],['Withdrawn',balance.withdrawn],['Available',balance.available]]){
     const row=child(result,'div',null)
     child(row,'span',label)
@@ -166,7 +179,9 @@ export function recoveryForm(panel,child,state,index,api,recover,deployment=clai
      finally{reset()}
     })
    }
-   timer=setTimeout(reset,60000)
+   expiresAt=Date.now()+60000
+   timer=setTimeout(expire,60000)
+   syncVisibility()
   }catch{
    if(attempt!==generation)return
    status.textContent='Could not verify. Check the bidder, password and allocation files.'
