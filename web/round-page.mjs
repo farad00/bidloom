@@ -1,5 +1,6 @@
 import {walletBatch} from './wallet-batch.mjs'
 import {invitePage} from './invite.mjs'
+import {showWithdrawal} from './withdraw-receipt.mjs'
 import {artwork} from './launch-board.mjs'
 import archive from './pooled-demo.json' with {type:'json'}
 
@@ -130,7 +131,20 @@ export function roundPage({kind,root,child,owner,server,run,connect,refresh,wall
    last=key
    body.replaceChildren()
    if(bid){
-    await invitePage({root:body,child,server,wallet,owner,note,run,refresh,deployment:{...invite,mailbox:session+'/delivery/'}})
+    await invitePage({root:body,child,server,wallet,owner,note,run,refresh,deployment:{...invite,mailbox:session+'/delivery/'},
+     onWithdrawal:data=>{
+      showWithdrawal(metric,child,data)
+      status.hidden=true
+      if(data.fresh){
+       metric.tabIndex=-1
+       metric.focus({preventScroll:true})
+       metric.scrollIntoView({block:'nearest'})
+      }
+      if(data.receipt){
+       const {hash,ledger}=data.receipt
+       receiptsView([...receipts,{name:'Withdrawal',hash,ledger}])
+      }
+     }})
    }else{
     const form=child(body,'section',null,'tradePanel')
     walletBatch({form,child,server,who:owner,connect,network,getAddress,signTransaction,run,session})

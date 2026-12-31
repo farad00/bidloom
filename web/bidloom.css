@@ -622,3 +622,12 @@ body:has(#discover) main .hero{background:linear-gradient(105deg,#191225 34%,#33
 #ops .backupHint{font:13px/1.55 Inter,Arial,sans-serif;color:#d6ccdf;margin:10px 0}
 #ops button.backupSwitch,#ops .privatePanel button.backupSwitch{background:transparent;color:#edceff;border:1px solid #584769;border-radius:8px;font-size:13px;padding:9px 12px}
 #ops button.backupSwitch:hover{background:#342841}
+
+#ops .withdrawReceipt{border:1px solid #514062;background:linear-gradient(115deg,#2d213d,#191428);padding:20px}
+#ops .withdrawReceipt .receiptTitle{display:flex;align-items:center;gap:9px;color:#ffbc9a;font-size:15px}
+#ops .withdrawReceipt .receiptTitle::before{content:"\2713";display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#ffb28b;color:#261930}
+#ops .withdrawReceipt b{font-size:clamp(22px,5vw,35px);overflow-wrap:anywhere;margin-top:12px;max-width:100%}
+#ops .withdrawReceipt a{display:inline-block;margin:12px 0 2px;color:#ffbc9a;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#ops .receiptBalance{border-top:1px solid #493956;padding-top:12px;margin-top:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#cfc3df;font-size:14px}
+#ops .receiptBalance strong{margin-left:auto;color:#fff}
+#ops .receiptBalance button{margin:0;width:auto;min-height:34px;padding:5px 12px;background:#413350;color:white;font-size:14px}

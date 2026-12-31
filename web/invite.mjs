@@ -6,6 +6,7 @@ import {sealSubmission} from './allocation.mjs'
 import {loadCalculator} from './recovery.mjs'
 import {recoveryForm} from './private-round.mjs'
 import {operationLabel,withdraw} from './withdraw.mjs'
+import {confirmedWithdrawal,carryBalance} from './withdraw-receipt.mjs'
 
 function download(file,text){
  const link=document.createElement('a')
@@ -50,7 +51,7 @@ export async function submitPrivate(server,wallet,account,op,note,storageKey){
  }
 }
 
-export async function invitePage({root,child,server,wallet,owner,note,run,refresh,deployment}){
+export async function invitePage({root,child,server,wallet,owner,note,run,refresh,deployment,onWithdrawal}){
  const panel=child(root,'section',null,'volumePanel privatePanel')
  if(!deployment?.mailbox)child(panel,'h3','Private bidding')
  if(!deployment){
@@ -105,16 +106,33 @@ export async function invitePage({root,child,server,wallet,owner,note,run,refres
  const context={sale,slot,account:owner}
  const storageKey=['veil.private',sale,owner,'pending'].join('.')
  const pending=JSON.parse(localStorage.getItem(storageKey)||'null')
+ const receiptKey=storageKey+'.withdrawal'
+ let receipt
  if(pending){
   const result=await server.getTransaction(pending.hash)
-  const link=child(panel,'a','Check transaction on Stellar Expert')
-  link.href='https://stellar.expert/explorer/testnet/tx/'+pending.hash
-  link.target='_blank'
-  link.rel='noopener noreferrer'
+  if(onWithdrawal)receipt=confirmedWithdrawal(result,pending.hash,context)
+  if(receipt){
+   try{sessionStorage.setItem(receiptKey,receipt.hash)}catch{}
+  }else{
+   const link=child(panel,'a','Check transaction on Stellar Expert')
+   link.href='https://stellar.expert/explorer/testnet/tx/'+pending.hash
+   link.target='_blank'
+   link.rel='noopener noreferrer'
+  }
   if(result.status==='NOT_FOUND'&&Number(now)<pending.expires+60)return note('Awaiting confirmation. Refresh to check again.')
   if(!['SUCCESS','FAILED','NOT_FOUND'].includes(result.status))return note('Awaiting transaction status.')
   localStorage.removeItem(storageKey)
   note(result.status==='SUCCESS'?'Transaction confirmed.':result.status==='FAILED'?'Transaction failed.':'Transaction expired or unavailable. Check the ledger before retrying.')
+ }
+ if(onWithdrawal&&settled&&(receipt||(!pending&&vault.withdrawn[slot]>0n))){
+  if(!receipt){
+   try{
+    const hash=sessionStorage.getItem(receiptKey)
+    if(/^[a-f0-9]{64}$/.test(hash))receipt=confirmedWithdrawal(await server.getTransaction(hash),hash,context)
+   }catch{} // The public ledger total remains available when RPC history expires.
+  }
+  if(!panel.isConnected)return
+  onWithdrawal({receipt,total:vault.withdrawn[slot],sale,account:owner,fresh:!!pending})
  }
  const send=async (op,afterConfirmation)=>{
   await submitPrivate(server,wallet,owner,op,note,storageKey)
@@ -125,7 +143,7 @@ export async function invitePage({root,child,server,wallet,owner,note,run,refres
     await new Promise(resolve=>setTimeout(resolve,1800))
     if(!panel.isConnected)return
     const status=(await server.getTransaction(record.hash)).status
-    if(status==='SUCCESS'){await afterConfirmation?.();break}
+    if(status==='SUCCESS'){await afterConfirmation?.(record.hash);break}
     if(status==='FAILED')break
    }
   }
@@ -139,7 +157,7 @@ export async function invitePage({root,child,server,wallet,owner,note,run,refres
   child(panel,'p',bond.returned[slot]?'Your 100 test XLM bond was returned.':'Your commitment is registered. Bond locked: 100 test XLM.')
   const refundable=cancelled||settled||now>=round.expiry||(closed&&round.bids.some(b=>!b))
   if(!bond.returned[slot]&&refundable)button('Return my 100 test XLM bond',()=>send(new Contract(sale).call('refund',nativeToScVal(slot,{type:'u32'}))))
-  if(settled)return button('Recover and withdraw VCLM',async()=>{
+  if(settled)return button(receipt||vault.withdrawn[slot]>0n?'Check remaining allocation':'Recover and withdraw VCLM',async()=>{
    if(root.querySelector('.privateFields'))return
    const api=await loadCalculator()
    const {recoverAllocation}=await import('./recovery.mjs')
@@ -152,7 +170,8 @@ export async function invitePage({root,child,server,wallet,owner,note,run,refres
     }catch{}
    }
    recoveryForm(section,child,state,slot,api,recoverAllocation,{sale,bidders:round.bidders},{
-    reply,run,request:args=>withdraw({...args,api,server,deployment,send,note})
+    reply,run,request:args=>withdraw({...args,api,server,deployment,note,
+     send:op=>send(op,onWithdrawal?hash=>carryBalance(hash,args):undefined)})
    })
   })
   if(refundable)return

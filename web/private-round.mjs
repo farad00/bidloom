@@ -175,7 +175,7 @@ export function recoveryForm(panel,child,state,index,api,recover,deployment=clai
      const active=()=>attempt===generation&&form.isConnected
      if(!active())return
      status.textContent='Preparing your proof locally…'
-     try{await actions.request({ctx,units,backup:updated||original,password:secret,active})}
+     try{await actions.request({ctx,units,backup:updated||original,password:secret,active,tokens:balance.tokens,expiresAt})}
      finally{reset()}
     })
    }
