@@ -15,8 +15,8 @@ Use Node.js 24 and npm. The demo requires no environment variables or API keys. 
 ### First-time setup
 
 ~~~powershell
-git clone https://github.com/farad00/veil-fun-testnet.git
-cd veil-fun-testnet
+git clone https://github.com/farad00/bidloom.git
+cd bidloom
 npm ci
 npm ci --prefix privacy
 ~~~
